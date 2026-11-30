@@ -74,7 +74,7 @@ function InnerDemoDataViewer(props: {
         />
       </Stack>
       <Stack flex={1} minHeight="10px">
-        <DataChartSlice data={reshaped} xrange={[0, reshaped.shape[1]]} />
+        <DataChartSlice data={reshaped} xrange={[start, stop]} />
       </Stack>
       {/* <DataChart data={Array.from({ length: 10 }, (_value,index) => index)}/> */}
     </Stack>

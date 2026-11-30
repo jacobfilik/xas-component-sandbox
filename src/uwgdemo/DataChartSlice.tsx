@@ -58,7 +58,7 @@ export function DataChartSlice(props: {
 
   const data_slices: Float32Array<ArrayBuffer>[] = [];
 
-  let ydata = Array.from({ length: 100 }, (_value, index) => index);
+  let xdata = Array.from({ length: 100 }, (_value, index) => index);
   const plotColors: string[] = [];
 
   const modFunction = colorScheme === "dark" ? darken : lighten;
@@ -74,12 +74,16 @@ export function DataChartSlice(props: {
   if (props.data != null) {
     const length = props.data.data.length;
     const row_size = props.data.shape[1];
+    const step = (props.xrange[1] - props.xrange[0]) / row_size;
 
     const nAvail = length / row_size;
 
     const nPlot = nAvail > MAX_PLOT ? MAX_PLOT : nAvail;
 
-    ydata = Array.from({ length: row_size }, (_value, index) => index);
+    xdata = Array.from(
+      { length: row_size },
+      (_value, index) => props.xrange[0] + index * step,
+    );
 
     for (let i = 0; i < nPlot; i++) {
       const startSlice = length - row_size * (i + 1);
@@ -119,7 +123,6 @@ export function DataChartSlice(props: {
   }
 
   const offset = 5 - data_slices.length;
-  console.log(offset);
 
   const toolbarstyle = {
     "--h5w-toolbar--bgColor": theme.palette.action.hover,
@@ -213,7 +216,7 @@ export function DataChartSlice(props: {
             return (
               <DataCurve
                 key={i}
-                abscissas={ydata}
+                abscissas={xdata}
                 color={plotColors[i + offset]}
                 ordinates={s}
                 visible={true}
