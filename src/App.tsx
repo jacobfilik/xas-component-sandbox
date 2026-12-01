@@ -25,7 +25,6 @@ const queryClient = new QueryClient();
 import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
 import { WorkflowsProvider } from "./workflows/WorkflowProvider";
-import SubmitWorkflowPage  from "./workflows/SubmitWorkflowPage";
 import DemoPage from "./uwgdemo/DemoPage";
 
 const workflowsClient = new ApolloClient({
@@ -106,14 +105,6 @@ function App() {
                     element={
                       <RequireAuth>
                         <GraphiqlComponent />
-                      </RequireAuth>
-                    }
-                  />
-                  <Route
-                    path="submit-workflows"
-                    element={
-                      <RequireAuth>
-                        <SubmitWorkflowPage />
                       </RequireAuth>
                     }
                   />

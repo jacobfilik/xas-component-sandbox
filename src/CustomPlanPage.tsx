@@ -1,5 +1,10 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { getDevices, getVisitString, postPlan, putTask } from "./queryfunctions";
+import {
+  getDevices,
+  getVisitString,
+  postPlan,
+  putTask,
+} from "./queryfunctions";
 import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 import Stack from "@mui/material/Stack";
@@ -59,6 +64,9 @@ export default function CustomPlanPage() {
   });
 
   const { currentVisit } = useContext(WorkflowContext);
+  const session = getVisitString(currentVisit);
+
+  console.log(currentVisit);
 
   const putMutation = useMutation({
     mutationFn: putTask,
@@ -76,7 +84,6 @@ export default function CustomPlanPage() {
     onError: () => {},
   });
 
-  const [session] = useState<string>(getVisitString(currentVisit));
   const [submittedTaskId, setSubmittedTaskId] = useState<string | null>(null);
   const [submittedJson, setSubmittedJson] = useState<string>("{}");
   // use WorkflowContext?
@@ -102,7 +109,7 @@ export default function CustomPlanPage() {
           overflow="auto"
           flex={1}
         >
-          <VisitTextField/>
+          <VisitTextField />
 
           <TextField
             variant="outlined"
